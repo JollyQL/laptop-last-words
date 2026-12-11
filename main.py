@@ -11,6 +11,8 @@ LINE = "Tell my charger I loved her. Your unsaved file sends its regards."
 
 
 def main():
+    # The gate allows 1 to 120 characters; keep the last words inside it.
+    assert 1 <= len(LINE) <= 120, len(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
